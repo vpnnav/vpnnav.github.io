@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>机场跑路预警名单｜机场VPN导航站</title>
+  <meta name="description" content="整理跑路预警精选案例，并结构化收录 limbopro/Paolujichang 年表名单与社区 Issues 反馈，含日期与来源链接。持续更新，非最终定论。" />
+  <meta name="keywords" content="跑路机场,机场跑路预警,机场风险反馈,Paolujichang,科学上网,机场导航" />
+  <link rel="canonical" href="https://vpnnav.github.io/airport-warnings/" />
+  <link rel="icon" href="/assets/images/favicon.ico" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1c1917',
+            paper: '#fafaf9',
+            surface: '#ffffff',
+            warn: '#b45309',
+            danger: '#b91c1c',
+            muted: '#78716c'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Noto Sans SC', system-ui, sans-serif; background: #fafaf9; color: #1c1917; }
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 10% -10%, rgba(180, 83, 9, 0.12), transparent 55%),
+        radial-gradient(ellipse 60% 50% at 100% 0%, rgba(185, 28, 28, 0.08), transparent 50%),
+        linear-gradient(180deg, #fff7ed 0%, #fafaf9 48%);
+    }
+    .badge-warn { background: #fff7ed; color: #b45309; border: 1px solid #fed7aa; }
+    .badge-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .badge-neutral { background: #f5f5f4; color: #57534e; border: 1px solid #e7e5e4; }
+    .badge-ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .card { background: #fff; border: 1px solid #e7e5e4; border-radius: 1rem; }
+    .year-tab.active { background: #1c1917; color: #fff; }
+    #search:focus { outline: 2px solid #b45309; outline-offset: 2px; }
+    .issue-item.hidden, .timeline-row.hidden { display: none; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="sticky top-0 z-40 border-b border-stone-200 bg-paper/95 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="/" class="text-sm font-medium text-stone-600 hover:text-ink">← 返回导航首页</a>
+      <a href="https://github.com/limbopro/Paolujichang" target="_blank" rel="noopener noreferrer"
+         class="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-300">
+        数据源 GitHub
+      </a>
+    </div>
+  </header>
+
+  <main class="hero-bg">
+    <div class="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6">
+      <div class="mb-8 flex items-start gap-4">
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-2xl text-amber-700" aria-hidden="true">!</div>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-ink sm:text-3xl">机场跑路预警名单</h1>
+          <p class="mt-2 max-w-3xl text-sm leading-relaxed text-stone-600 sm:text-base">
+            这里说的「机场」，指科学上网用的代理节点订阅服务。上方是近期仍需留意的高风险案例；下方整理自开源项目
+            <a class="font-medium text-amber-800 underline decoration-amber-300 underline-offset-2" href="https://github.com/limbopro/Paolujichang" target="_blank" rel="noopener noreferrer">limbopro/Paolujichang</a>
+            的年表名单与 GitHub Issues 社区反馈。「预警/反馈」不等于实锤跑路，请自行交叉核实。
+          </p>
+        </div>
+      </div>
+
+      <div id="stats" class="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+
+      <div class="mb-10">
+        <label for="search" class="sr-only">搜索机场名称</label>
+        <input id="search" type="search" placeholder="搜索机场 / VPN 名称…"
+               class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm shadow-sm placeholder:text-stone-400" />
+        <p id="search-hint" class="mt-2 hidden text-xs text-stone-500"></p>
+      </div>
+
+      <!-- 精选案例 -->
+      <section class="mb-12">
+        <h2 class="mb-2 text-lg font-semibold text-ink">重点关注（精选案例）</h2>
+        <p class="mb-5 text-sm text-stone-500">每条标了日期与信息来源方向，方便你自己核实，不要只凭一个名字下判断。</p>
+        <div class="space-y-4" id="featured">
+          <article class="card p-5">
+            <div class="mb-2 flex flex-wrap items-center gap-2">
+              <h3 class="text-base font-semibold">新云机场（XinYun）</h3>
+              <span class="rounded-full badge-warn px-2.5 py-0.5 text-xs font-medium">跑路预警</span>
+            </div>
+            <p class="mb-2 text-xs text-stone-500">标注时间：2024-06-03 起</p>
+            <p class="text-sm leading-relaxed text-stone-600">社区名单将其列为与同一上游线路商相关的多家机场集体出问题事件之一，当时反馈节点异常、官方失联。截至目前未见后续正式确认或恢复公告，状态长期停留在「预警」。</p>
+          </article>
+          <article class="card p-5">
+            <div class="mb-2 flex flex-wrap items-center gap-2">
+              <h3 class="text-base font-semibold">蜂巢 / BHcloud（BH 专线版）</h3>
+              <span class="rounded-full badge-warn px-2.5 py-0.5 text-xs font-medium">跑路预警</span>
+            </div>
+            <p class="mb-2 text-xs text-stone-500">标注时间：2024-07-11 起（问题约始于 2024-07-06）</p>
+            <p class="text-sm leading-relaxed text-stone-600">多名用户反馈全线节点自 7 月初起陆续失效、连接超时，工单长期无人回应；当时官网域名仍可访问，但客服和公告渠道均无说明。多个独立社区来源将其列为高风险状态。</p>
+          </article>
+          <article class="card p-5">
+            <div class="mb-2 flex flex-wrap items-center gap-2">
+              <h3 class="text-base font-semibold">ALLBLUE 加速器</h3>
+              <span class="rounded-full badge-warn px-2.5 py-0.5 text-xs font-medium">跑路预警</span>
+            </div>
+            <p class="mb-2 text-xs text-stone-500">标注时间：2026-03 ~ 2026-04</p>
+            <p class="text-sm leading-relaxed text-stone-600">用户反馈节点长期无响应或高延迟，运营方最初以「骨干网络遭攻击、正在维修」解释，随后官网和客服入口一并消失。提交报告时运营方仍可联系上，因此仍属预警而非确认停运。</p>
+          </article>
+          <article class="card p-5">
+            <div class="mb-2 flex flex-wrap items-center gap-2">
+              <h3 class="text-base font-semibold">FAST-LINK</h3>
+              <span class="rounded-full badge-warn px-2.5 py-0.5 text-xs font-medium">跑路预警</span>
+            </div>
+            <p class="mb-2 text-xs text-stone-500">标注时间：2026-03-25 ~ 2026-04-08</p>
+            <p class="text-sm leading-relaxed text-stone-600">订阅链接失效、无法访问常用站点，客服超过 48 小时未回应；运营方发布的「维护公告」被用户质疑。截至报告时官方并未正式宣布停止运营。</p>
+          </article>
+          <article class="card p-5">
+            <div class="mb-2 flex flex-wrap items-center gap-2">
+              <h3 class="text-base font-semibold">奈云机场（Naiyun / NyCloud）</h3>
+              <span class="rounded-full badge-neutral px-2.5 py-0.5 text-xs font-medium">争议中</span>
+            </div>
+            <p class="mb-2 text-xs text-stone-500">标注时间：2026-06-30 ~ 2026-07-02</p>
+            <p class="text-sm leading-relaxed text-stone-600">原官网 v2ny.com 于 2026 年 6 月底起出现无法访问，运营方随后启用新域名并称「由海外团队接手」，但多名用户反馈旧账号数据丢失、登录异常。第三方报道口径并不一致，建议持续关注，不要单看某一篇标题下结论。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 近期 Issues -->
+      <section class="mb-12">
+        <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold text-ink">近期社区风险反馈（Issues）</h2>
+            <p class="mt-1 text-sm text-stone-500">来自 Paolujichang 仓库仍处于 open 的用户反馈（新→旧，同名去重）。「反馈」≠「已确认跑路」。</p>
+          </div>
+        </div>
+        <div id="issues" class="space-y-3"></div>
+        <p id="issues-empty" class="hidden py-8 text-center text-sm text-stone-400">没有匹配的反馈</p>
+      </section>
+
+      <!-- 年表 -->
+      <section class="mb-12">
+        <h2 class="mb-2 text-lg font-semibold text-ink">历史跑路 / 预警年表</h2>
+        <p class="mb-4 text-sm text-stone-500">按年份汇总 README 中的表格名单（含机场、VPN、上游等）。</p>
+        <div id="year-tabs" class="mb-4 flex flex-wrap gap-2"></div>
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-left text-sm">
+              <thead class="border-b border-stone-200 bg-stone-50 text-xs uppercase tracking-wide text-stone-500">
+                <tr>
+                  <th class="px-4 py-3 font-medium">名称</th>
+                  <th class="px-4 py-3 font-medium">类型</th>
+                  <th class="px-4 py-3 font-medium">级别 / 状态</th>
+                  <th class="px-4 py-3 font-medium">日期</th>
+                  <th class="px-4 py-3 font-medium">来源</th>
+                </tr>
+              </thead>
+              <tbody id="timeline-body" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+          <p id="timeline-empty" class="hidden px-4 py-8 text-center text-sm text-stone-400">该年份暂无匹配条目</p>
+        </div>
+      </section>
+
+      <section class="mb-10 card p-6">
+        <h2 class="mb-3 text-lg font-semibold text-ink">这份名单的局限性</h2>
+        <ul class="space-y-2 text-sm leading-relaxed text-stone-600">
+          <li>「预警」不等于「实锤」。多数来源只标到预警级，服务商后续可能恢复，也可能消失。</li>
+          <li>状态会变化，名单更新有滞后。时间越久的条目，现状可能已不同，请以你核实的最新情况为准。</li>
+          <li>名单不是全部。没上榜不代表绝对安全，上榜也不代表其他没上榜的就没问题。</li>
+          <li>不要只看标题下结论。曾出现过标题写「已确认跑路」、正文却自相矛盾的案例。</li>
+        </ul>
+      </section>
+
+      <section class="mb-10 card p-6">
+        <h2 class="mb-3 text-lg font-semibold text-ink">如果你正在用的机场上了名单</h2>
+        <ol class="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-stone-600">
+          <li>先确认官网、客户端、订阅链接是不是真连不上，还是临时故障或维护。</li>
+          <li>查看官方公告渠道（官网公告、Telegram 频道），多渠道核实。</li>
+          <li>若长期联系不上、无任何回应，及时准备备用机场，别把希望押在一家。</li>
+          <li>后续购买优先月付验证，避免一上来就冲年付或「终身」套餐。</li>
+        </ol>
+      </section>
+
+      <footer class="border-t border-stone-200 pt-6 text-center text-xs text-stone-400">
+        <p>数据整理自 <a class="underline" href="https://github.com/limbopro/Paolujichang" target="_blank" rel="noopener noreferrer">limbopro/Paolujichang</a> · 本页仅做结构化收录便于查阅，不代表本站独立核实</p>
+        <p class="mt-2"><a class="underline" href="/">返回机场VPN导航站</a></p>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const LEVEL_CLASS = (level) => {
+      const t = String(level || '')
+      if (/恢复|解决|正常/.test(t)) return 'badge-ok'
+      if (/跑路|确认|停止/.test(t) && !/预警|反馈|争议/.test(t)) return 'badge-danger'
+      if (/预警|风险|异常|争议|反馈/.test(t)) return 'badge-warn'
+      return 'badge-neutral'
+    }
+
+    const esc = (s) => String(s ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+    let DATA = null
+    let activeYear = null
+
+    function renderStats(data) {
+      const s = data.stats || {}
+      const items = [
+        { label: 'README 年表', value: s.readme ?? 0 },
+        { label: 'Issues 收录', value: s.issues ?? 0 },
+        { label: 'Open Issues', value: s.open_issues ?? 0 },
+        { label: '本页近期反馈', value: (data.display_recent || []).length }
+      ]
+      document.getElementById('stats').innerHTML = items.map((it) => `
+        <div class="card px-4 py-3 text-center">
+          <div class="text-2xl font-bold tabular-nums text-ink">${it.value}</div>
+          <div class="mt-1 text-xs text-stone-500">${it.label}</div>
+        </div>`).join('')
+    }
+
+    function renderIssues(list, q) {
+      const root = document.getElementById('issues')
+      const empty = document.getElementById('issues-empty')
+      const filtered = list.filter((it) => {
+        if (!q) return true
+        const hay = `${it.name || ''} ${it.title || ''} ${it.level || ''}`.toLowerCase()
+        return hay.includes(q)
+      })
+      empty.classList.toggle('hidden', filtered.length > 0)
+      root.innerHTML = filtered.map((it) => {
+        const link = (it.links && it.links[0]) || (it.issue_number ? `https://github.com/limbopro/Paolujichang/issues/${it.issue_number}` : '')
+        const title = it.title || it.name || '未命名反馈'
+        return `
+          <article class="issue-item card p-4 transition hover:border-amber-200" data-name="${esc((it.name || '').toLowerCase())}">
+            <div class="mb-1.5 flex flex-wrap items-center gap-2">
+              <h3 class="text-sm font-semibold text-ink sm:text-base">${esc(it.name || title)}</h3>
+              <span class="rounded-full px-2.5 py-0.5 text-xs font-medium ${LEVEL_CLASS(it.level)}">${esc(it.level || '反馈')}</span>
+            </div>
+            <p class="mb-2 text-xs text-stone-500">
+              ${it.issue_number ? `Issue #${esc(it.issue_number)} · ` : ''}${esc(it.date || '')}
+            </p>
+            <p class="text-sm text-stone-600">${esc(title)}</p>
+            ${link ? `<a class="mt-2 inline-block text-xs font-medium text-amber-800 hover:underline" href="${esc(link)}" target="_blank" rel="noopener noreferrer">来源：Paolujichang Issue #${esc(it.issue_number || '')} ↗</a>` : ''}
+          </article>`
+      }).join('')
+    }
+
+    function renderYearTabs(byYear) {
+      const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a))
+      activeYear = activeYear || years[0]
+      const tabs = document.getElementById('year-tabs')
+      tabs.innerHTML = years.map((y) => {
+        const n = (byYear[y] || []).length
+        const active = y === activeYear ? 'active' : 'bg-white text-stone-700 border border-stone-200 hover:border-stone-300'
+        return `<button type="button" data-year="${esc(y)}" class="year-tab rounded-lg px-3 py-1.5 text-sm font-medium ${active}">${esc(y)} 年 · ${n}</button>`
+      }).join('')
+      tabs.querySelectorAll('.year-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeYear = btn.dataset.year
+          renderYearTabs(byYear)
+          renderTimeline(byYear, document.getElementById('search').value.trim().toLowerCase())
+        })
+      })
+    }
+
+    function renderTimeline(byYear, q) {
+      const rows = byYear[activeYear] || []
+      const filtered = rows.filter((it) => {
+        if (!q) return true
+        const hay = `${it.name || ''} ${it.type || ''} ${it.level || ''}`.toLowerCase()
+        return hay.includes(q)
+      })
+      const body = document.getElementById('timeline-body')
+      const empty = document.getElementById('timeline-empty')
+      empty.classList.toggle('hidden', filtered.length > 0)
+      body.innerHTML = filtered.map((it) => {
+        const link = (it.links && it.links[0]) || ''
+        return `
+          <tr class="timeline-row hover:bg-stone-50/80">
+            <td class="px-4 py-3 font-medium text-ink">${esc(it.name || '—')}</td>
+            <td class="px-4 py-3 text-stone-600">${esc(it.type || '—')}</td>
+            <td class="px-4 py-3"><span class="rounded-full px-2 py-0.5 text-xs font-medium ${LEVEL_CLASS(it.level)}">${esc(it.level || '—')}</span></td>
+            <td class="px-4 py-3 whitespace-nowrap text-stone-500">${esc(it.date || '—')}</td>
+            <td class="px-4 py-3">${link ? `<a class="text-amber-800 hover:underline" href="${esc(link)}" target="_blank" rel="noopener noreferrer">链接</a>` : '—'}</td>
+          </tr>`
+      }).join('')
+    }
+
+    function applySearch() {
+      if (!DATA) return
+      const q = document.getElementById('search').value.trim().toLowerCase()
+      const hint = document.getElementById('search-hint')
+      renderIssues(DATA.display_recent || [], q)
+      renderTimeline(DATA.display_by_year || {}, q)
+      if (q) {
+        const n1 = document.querySelectorAll('#issues .issue-item').length
+        const n2 = document.querySelectorAll('#timeline-body .timeline-row').length
+        hint.textContent = `搜索「${document.getElementById('search').value.trim()}」：近期反馈 ${n1} 条，当前年表 ${n2} 条`
+        hint.classList.remove('hidden')
+      } else {
+        hint.classList.add('hidden')
+      }
+    }
+
+    async function boot() {
+      try {
+        const res = await fetch('./paolujichang.json')
+        if (!res.ok) throw new Error('load failed')
+        DATA = await res.json()
+        renderStats(DATA)
+        renderYearTabs(DATA.display_by_year || {})
+        renderIssues(DATA.display_recent || [], '')
+        renderTimeline(DATA.display_by_year || {}, '')
+        document.getElementById('search').addEventListener('input', applySearch)
+      } catch (e) {
+        document.getElementById('issues').innerHTML = `<p class="text-sm text-red-600">数据加载失败，请稍后刷新。数据源：<a class="underline" href="https://github.com/limbopro/Paolujichang">limbopro/Paolujichang</a></p>`
+      }
+    }
+    boot()
+  </script>
+</body>
+</html>
