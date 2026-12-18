@@ -177,26 +177,28 @@
             cache:false,
         });
     });
-    // app下载统计
-    var clipboard = new ClipboardJS('a.down_count', {
-        text: $(document).on('click','a.down_count', function(e) {
-            var mm = $(e.target).data('clipboard-text');  
-            $.ajax({
-                type:"POST",
-                url:theme.ajaxurl,
-                data: $(this).data(),
-                success : function( data ){
-                    $('.down-count-text').html(data);
+    // app下载统计（剪贴板库仅在需要页面按需加载）
+    if (window.ClipboardJS) {
+        var clipboard = new ClipboardJS('a.down_count', {
+            text: $(document).on('click','a.down_count', function(e) {
+                var mm = $(e.target).data('clipboard-text');  
+                $.ajax({
+                    type:"POST",
+                    url:theme.ajaxurl,
+                    data: $(this).data(),
+                    success : function( data ){
+                        $('.down-count-text').html(data);
+                    }
+                });
+                if( mm ){
+                    return mm; 
                 }
-            });
-            if( mm ){
-                return mm; 
-            }
-        })
-    });
-    clipboard.on("success",function (e) {
-        alert("网盘密码已复制，点“确定”进入下载页面。");
-    });
+            })
+        });
+        clipboard.on("success",function (e) {
+            alert("网盘密码已复制，点“确定”进入下载页面。");
+        });
+    }
 
     //夜间模式
     $(document).on('click', '.switch-dark-mode', function(event) {
